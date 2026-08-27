@@ -1,0 +1,139 @@
+package com.example.data.entity
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "messages")
+data class MessageEntity(
+    @PrimaryKey val id: String,
+    val problemId: String,
+    val senderId: String,
+    val receiverId: String,
+    val senderName: String,
+    val content: String,
+    val timestamp: Long = System.currentTimeMillis(),
+    val isRead: Boolean = false,
+    val fileUrl: String? = null,
+    val fileName: String? = null,
+    val fileType: String? = null, // "image", "document", "file"
+    val isDirectContractProposal: Boolean = false,
+    val directContractBudget: Double? = null,
+    val directContractDuration: String? = null,
+    val isAdminMessage: Boolean = false,
+    val isDisputeNotice: Boolean = false,
+    val isSystemEvent: Boolean = false,
+    val systemEventType: String? = null
+)
+
+@Entity(tableName = "ratings")
+data class RatingEntity(
+    @PrimaryKey val id: String,
+    val problemId: String,
+    val problemTitle: String,
+    val userId: String,
+    val userName: String,
+    val solverId: String,
+    val solverName: String,
+    val stars: Int,
+    val comment: String,
+    val raterRole: String = "USER", // "USER" মানে User→Solver রেটিং (আগের মতোই ডিফল্ট), "SOLVER" মানে Solver→User রেটিং (নতুন)
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+@Entity(tableName = "notifications")
+data class NotificationEntity(
+    @PrimaryKey val id: String,
+    val userId: String,
+    val title: String,
+    val message: String,
+    val timestamp: Long = System.currentTimeMillis(),
+    val isRead: Boolean = false,
+    val relatedProblemId: String? = null,
+    val targetType: String = "problem", // "problem", "kyc", "balance", "role", "category"
+    val targetId: String? = null,
+    val scheduledFor: Long? = null
+)
+
+@Entity(tableName = "withdrawals")
+data class WithdrawalEntity(
+    @PrimaryKey val id: String,
+    val solverId: String,
+    val solverName: String,
+    val amount: Double,
+    val method: String, // "বিকাশ", "নগদ", "রকেট", "ব্যাংক"
+    val accountNumber: String,
+    val bankName: String? = null,
+    val branchName: String? = null,
+    val accountHolderName: String? = null,
+    val status: String = "PENDING", // "PENDING", "COMPLETED", "REJECTED"
+    val trxId: String? = null,
+    val rejectionReason: String? = null,
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+@Entity(tableName = "transactions")
+data class TransactionEntity(
+    @PrimaryKey val id: String,
+    val problemId: String,
+    val problemTitle: String,
+    val userId: String,
+    val solverId: String,
+    val grossAmount: Double,
+    val commissionPercent: Double,
+    val commissionAmount: Double,
+    val netAmount: Double,
+    val timestamp: Long = System.currentTimeMillis(),
+    val baseAmount: Double = 0.0,
+    val extraAmount: Double = 0.0,
+    val baseCommissionAmount: Double = 0.0,
+    val extraCommissionAmount: Double = 0.0,
+    val extraCommissionApplied: Boolean = false, // toggle ON ছিল কিনা, ঐ মুহূর্তে
+    val wasFreeQuotaJob: Boolean = false, // এই জবটা reputation free-quota দিয়ে কমিশন-ফ্রি হয়েছিল কিনা
+    val type: String = "PAYMENT" // "PAYMENT" (সম্পন্ন কাজের পেমেন্ট), "REFUND" (রিফান্ড), "CANCELLED_EXTRA" (বাতিল হওয়া কাজের অতিরিক্ত বিল)
+)
+
+@Entity(tableName = "platform_settings")
+data class PlatformSettingEntity(
+    @PrimaryKey val key: String,
+    val value: String
+)
+
+@Entity(tableName = "escrows")
+data class EscrowEntity(
+    @PrimaryKey val id: String,
+    val problemId: String,
+    val problemTitle: String = "",
+    val userId: String,
+    val solverId: String,
+    val baseAmount: Double,
+    val extraAmount: Double = 0.0,
+    val status: String = "HELD", // "HELD", "RELEASED", "REFUNDED"
+    val createdAt: Long = System.currentTimeMillis(),
+    val releasedAt: Long? = null
+)
+
+@Entity(tableName = "additional_charges")
+data class AdditionalChargeEntity(
+    @PrimaryKey val id: String,
+    val problemId: String,
+    val solverId: String,
+    val userId: String,
+    val reason: String,
+    val amount: Double,
+    val status: String = "PENDING", // "PENDING", "ACCEPTED", "REJECTED"
+    val createdAt: Long = System.currentTimeMillis(),
+    val respondedAt: Long? = null
+)
+
+@Entity(tableName = "reputation_events")
+data class ReputationEventEntity(
+    @PrimaryKey val id: String,
+    val userId: String,
+    val eventType: String,
+    val problemId: String? = null,
+    val scoreChange: Double,
+    val scoreAfter: Double,
+    val note: String,
+    val createdAt: Long = System.currentTimeMillis()
+)
+
